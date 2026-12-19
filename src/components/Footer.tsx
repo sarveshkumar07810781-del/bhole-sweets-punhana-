@@ -70,7 +70,7 @@ export function Footer() {
             </p>
             <div className="flex flex-col gap-3 w-full">
               <a
-                href={`tel:+${BRAND.phoneRaw}`}
+                href={`tel:${BRAND.phoneRaw}`}
                 className="w-full inline-flex items-center justify-center gap-2.5 px-4 py-2.5 min-h-[44px] rounded-lg border border-[#E5B94E] text-[#F3D06B] hover:bg-[#E5B94E] hover:text-[#2A0A10] text-sm font-semibold tabular-nums whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF5EB]"
               >
                 <Phone className="w-4 h-4 shrink-0" />
@@ -84,7 +84,7 @@ export function Footer() {
                 className="w-full inline-flex items-center justify-center gap-2.5 px-4 py-2.5 min-h-[44px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-sm font-semibold tabular-nums whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D06B]"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" />
-                <span className="truncate">WhatsApp {BRAND.phoneDisplay}</span>
+                <span className="truncate">WhatsApp {BRAND.whatsappDisplay}</span>
               </a>
             </div>
           </div>

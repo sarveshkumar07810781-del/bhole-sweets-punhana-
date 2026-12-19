@@ -203,7 +203,7 @@ export function ReviewsAndInquirySection({
                         If WhatsApp did not open automatically, click the button below to
                         send your pre-filled order directly to{' '}
                         <span className="font-semibold text-[#2A0A10] tabular-nums">
-                          {BRAND.phoneDisplay}
+                          {BRAND.whatsappDisplay}
                         </span>
                         .
                       </p>
