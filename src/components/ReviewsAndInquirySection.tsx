@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { CheckCircle2, MessageCircle, Star } from 'lucide-react';
 import { BRAND, CUSTOMER_REVIEWS, buildWhatsAppUrl } from '../data/brandData';
+import { AnimatedCounter, Reveal } from './Motion';
 
 export type InquiryType =
   | 'Pure Desi Ghee Mithai Order'
@@ -95,7 +96,7 @@ export function ReviewsAndInquirySection({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column (5 cols): Google Reviews Highlight */}
           <div className="lg:col-span-5 space-y-6">
-            <div>
+            <Reveal>
               <p className="text-xs font-semibold tracking-wider text-[#C9932B] uppercase mb-2">
                 Trusted Across Punhana &amp; Nuh
               </p>
@@ -105,76 +106,80 @@ export function ReviewsAndInquirySection({
               >
                 Patron Reviews
               </h2>
-            </div>
+            </Reveal>
 
             {/* 4.4 Google Rating Summary Box */}
-            <div className="bg-[#4A0E17] text-[#FAF5EB] rounded-xl p-6 border border-[#C9932B]/40 flex items-center justify-between gap-4">
-              <div>
-                <div className="flex items-baseline gap-2">
-                  <span className="font-display text-4xl font-bold text-[#F3D06B] tabular-nums">
-                    {BRAND.rating}
-                  </span>
-                  <span className="text-sm text-[#FAF5EB]/80 tabular-nums">/ 5.0</span>
+            <Reveal delay={80}>
+              <div className="card-hover-lift-dark bg-[#4A0E17] text-[#FAF5EB] rounded-xl p-6 border border-[#C9932B]/40 flex items-center justify-between gap-4">
+                <div>
+                  <div className="flex items-baseline gap-2">
+                    <AnimatedCounter
+                      end={Number(BRAND.rating)}
+                      decimals={1}
+                      duration={1100}
+                      className="font-display text-4xl font-bold text-[#F3D06B]"
+                    />
+                    <span className="text-sm text-[#FAF5EB]/80 tabular-nums">/ 5.0</span>
+                  </div>
+                  <p className="text-sm font-semibold text-[#FAF5EB] mt-1">
+                    Rated on Google Maps
+                  </p>
+                  <p className="text-xs text-[#FAF5EB]/75 mt-0.5">
+                    Serving families in Punhana since {BRAND.estYear}
+                  </p>
                 </div>
-                <p className="text-sm font-semibold text-[#FAF5EB] mt-1">
-                  Rated on Google Maps
-                </p>
-                <p className="text-xs text-[#FAF5EB]/75 mt-0.5">
-                  Serving families in Punhana since {BRAND.estYear}
-                </p>
-              </div>
-              <div className="flex items-center gap-1" aria-label="4.4 out of 5 stars">
-                {[1, 2, 3, 4].map((star) => (
+                <div className="flex items-center gap-1" aria-label="4.4 out of 5 stars">
+                  {[1, 2, 3, 4].map((star) => (
+                    <Star
+                      key={star}
+                      className="w-5 h-5 text-[#F3D06B] fill-[#F3D06B]"
+                      aria-hidden="true"
+                    />
+                  ))}
                   <Star
-                    key={star}
-                    className="w-5 h-5 text-[#F3D06B] fill-[#F3D06B]"
+                    className="w-5 h-5 text-[#F3D06B] fill-[#F3D06B]/45"
                     aria-hidden="true"
                   />
-                ))}
-                <Star
-                  className="w-5 h-5 text-[#F3D06B] fill-[#F3D06B]/45"
-                  aria-hidden="true"
-                />
+                </div>
               </div>
-            </div>
+            </Reveal>
 
             {/* Customer Testimonial List */}
             <div className="space-y-4">
-              {CUSTOMER_REVIEWS.map((review) => (
-                <article
-                  key={review.id}
-                  className="bg-[#FFFDF8] border border-[#E5D9C3] rounded-xl p-5"
-                >
-                  <div className="flex items-center justify-between gap-3 mb-2.5">
-                    <div
-                      className="flex items-center gap-0.5"
-                      aria-label={`${review.rating} out of 5 stars`}
-                    >
-                      {Array.from({ length: review.rating }).map((_, idx) => (
-                        <Star
-                          key={idx}
-                          className="w-3.5 h-3.5 text-[#C9932B] fill-[#C9932B]"
-                          aria-hidden="true"
-                        />
-                      ))}
+              {CUSTOMER_REVIEWS.map((review, index) => (
+                <Reveal key={review.id} delay={120 + index * 80}>
+                  <article className="card-hover-lift bg-[#FFFDF8] border border-[#E5D9C3] rounded-xl p-5">
+                    <div className="flex items-center justify-between gap-3 mb-2.5">
+                      <div
+                        className="flex items-center gap-0.5"
+                        aria-label={`${review.rating} out of 5 stars`}
+                      >
+                        {Array.from({ length: review.rating }).map((_, idx) => (
+                          <Star
+                            key={idx}
+                            className="w-3.5 h-3.5 text-[#C9932B] fill-[#C9932B]"
+                            aria-hidden="true"
+                          />
+                        ))}
+                      </div>
+                      <span className="text-xs text-[#5E4347]">{review.occasion}</span>
                     </div>
-                    <span className="text-xs text-[#5E4347]">{review.occasion}</span>
-                  </div>
-                  <p className="text-sm text-[#2A0A10] leading-relaxed">
-                    “{review.quote}”
-                  </p>
-                  <div className="mt-3 pt-3 border-t border-[#E5D9C3]/70 flex items-center justify-between gap-2 text-xs">
-                    <span className="font-semibold text-[#4A0E17]">{review.author}</span>
-                    <span className="text-[#5E4347]">{review.location}</span>
-                  </div>
-                </article>
+                    <p className="text-sm text-[#2A0A10] leading-relaxed">
+                      “{review.quote}”
+                    </p>
+                    <div className="mt-3 pt-3 border-t border-[#E5D9C3]/70 flex items-center justify-between gap-2 text-xs">
+                      <span className="font-semibold text-[#4A0E17]">{review.author}</span>
+                      <span className="text-[#5E4347]">{review.location}</span>
+                    </div>
+                  </article>
+                </Reveal>
               ))}
             </div>
           </div>
 
           {/* Right Column (7 cols): Quick Order / Catering Inquiry Form */}
-          <div id="inquiry-form" className="lg:col-span-7 scroll-mt-24">
-            <div className="bg-[#FFFDF8] border border-[#C9932B]/45 rounded-xl p-6 sm:p-8 shadow-sm">
+          <Reveal delay={100} className="lg:col-span-7 scroll-mt-24">
+            <div id="inquiry-form" className="scroll-mt-24 bg-[#FFFDF8] border border-[#C9932B]/45 rounded-xl p-6 sm:p-8 shadow-sm">
               <div className="mb-6 pb-5 border-b border-[#E5D9C3]">
                 <p className="text-xs font-semibold tracking-wider text-[#C9932B] uppercase mb-1.5">
                   Direct Shop Desk · {BRAND.phoneDisplay}
@@ -215,7 +220,7 @@ export function ReviewsAndInquirySection({
                       href={submittedUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-sm font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A0E17]"
+                      className="btn-shine inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A0E17]"
                     >
                       <MessageCircle className="w-4 h-4 shrink-0" />
                       <span>Open WhatsApp Chat</span>
@@ -344,7 +349,7 @@ export function ReviewsAndInquirySection({
                   <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[46px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-sm sm:text-base font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A0E17]"
+                      className="btn-shine inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[46px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-sm sm:text-base font-semibold whitespace-nowrap shrink-0 shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A0E17]"
                     >
                       <MessageCircle className="w-5 h-5 shrink-0" strokeWidth={2} />
                       <span>Send Inquiry on WhatsApp</span>
@@ -357,7 +362,7 @@ export function ReviewsAndInquirySection({
                 </form>
               )}
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check, MessageCircle } from 'lucide-react';
 import { SPECIALTIES, buildWhatsAppUrl } from '../data/brandData';
+import { Reveal } from './Motion';
 import { SafeImage } from './SafeImage';
 
 interface SpecialtiesSectionProps {
@@ -45,7 +46,8 @@ export function SpecialtiesSection({
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header + Interactive Filter Controls */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+        <Reveal>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-wider text-[#C9932B] uppercase mb-2">
               Crafted Since 1970
@@ -88,7 +90,8 @@ export function SpecialtiesSection({
               );
             })}
           </div>
-        </div>
+          </div>
+        </Reveal>
 
         {/* 4 Rich Specialty Cards Grid */}
         <div
@@ -96,7 +99,7 @@ export function SpecialtiesSection({
             visibleSpecialties.length === 1 ? 'max-w-2xl mx-auto' : 'md:grid-cols-2'
           } gap-8`}
         >
-          {visibleSpecialties.map((card) => {
+          {visibleSpecialties.map((card, index) => {
             const selectedItems = selectedItemsByCard[card.id] ?? [];
             const customMessage =
               selectedItems.length > 0
@@ -105,10 +108,8 @@ export function SpecialtiesSection({
             const whatsappHref = buildWhatsAppUrl(customMessage);
 
             return (
-              <article
-                key={card.id}
-                className="group bg-[#FFFDF8] border border-[#E5D9C3] rounded-xl overflow-hidden flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5 shadow-sm"
-              >
+              <Reveal key={card.id} delay={(index % 2) * 100} className="flex">
+                <article className="card-hover-lift group w-full bg-[#FFFDF8] border border-[#E5D9C3] rounded-xl overflow-hidden flex flex-col justify-between shadow-sm">
                 <div>
                   {/* 4:3 Culinary Photography */}
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#32070E]">
@@ -189,7 +190,7 @@ export function SpecialtiesSection({
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-sm font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A0E17]"
+                    className="btn-shine inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A0E17]"
                   >
                     <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={2} />
                     <span>
@@ -206,7 +207,8 @@ export function SpecialtiesSection({
                     Fill Inquiry Form
                   </button>
                 </div>
-              </article>
+                </article>
+              </Reveal>
             );
           })}
         </div>

@@ -29,9 +29,167 @@
   }
 }
 
+@layer utilities {
+  /* Scroll-Reveal fade + slide up */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 650ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Gentle mount entrance for above-the-fold hero elements */
+  .hero-enter {
+    animation: heroFadeUp 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Interactive card 3D lift + warm saffron gold glowing border */
+  .card-hover-lift {
+    transition:
+      transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 280ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+  }
+
+  .card-hover-lift:hover {
+    transform: translateY(-6px);
+    border-color: rgba(201, 147, 43, 0.85);
+    box-shadow:
+      0 18px 34px -14px rgba(74, 14, 23, 0.2),
+      0 0 0 1px rgba(229, 185, 78, 0.45),
+      0 0 22px -4px rgba(201, 147, 43, 0.28);
+  }
+
+  .card-hover-lift-dark {
+    transition:
+      transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 280ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+  }
+
+  .card-hover-lift-dark:hover {
+    transform: translateY(-6px);
+    border-color: rgba(229, 185, 78, 0.9);
+    box-shadow:
+      0 20px 38px -14px rgba(0, 0, 0, 0.45),
+      0 0 0 1px rgba(229, 185, 78, 0.5),
+      0 0 26px -4px rgba(229, 185, 78, 0.3);
+  }
+
+  /* Primary WhatsApp / CTA smooth shine sweep + subtle hover pulse */
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+    transition:
+      transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 180ms ease,
+      color 180ms ease,
+      box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-120%) skewX(-20deg);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.28) 50%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  .btn-shine:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px -8px rgba(31, 138, 76, 0.48);
+  }
+
+  .btn-shine:hover::after {
+    animation: btnShineSweep 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-shine:active {
+    transform: translateY(0);
+  }
+
+  /* Floating WhatsApp gentle slow pulse ring & subtle bob */
+  .wa-float-ring {
+    animation: waPulseRing 2.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    pointer-events: none;
+  }
+
+  .wa-float-btn {
+    animation: waGentleBob 3.6s ease-in-out infinite;
+  }
+
+  .wa-float-btn:hover {
+    animation-play-state: paused;
+    transform: translateY(-3px) scale(1.05);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes btnShineSweep {
+  from {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  to {
+    transform: translateX(130%) skewX(-20deg);
+  }
+}
+
+@keyframes waPulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes waGentleBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

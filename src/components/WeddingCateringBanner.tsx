@@ -1,5 +1,6 @@
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { CATERING_HIGHLIGHTS, buildWhatsAppUrl } from '../data/brandData';
+import { Reveal } from './Motion';
 import { SafeImage } from './SafeImage';
 
 interface WeddingCateringBannerProps {
@@ -21,7 +22,7 @@ export function WeddingCateringBanner({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           {/* Left Column: Royal Catering Story & 3 Core Highlights */}
-          <div className="lg:col-span-6 flex flex-col justify-between gap-8">
+          <Reveal className="lg:col-span-6 flex flex-col justify-between gap-8">
             <div className="space-y-4">
               <p className="text-xs font-semibold tracking-wider text-[#F3D06B] uppercase">
                 Royal Event Hospitality
@@ -64,7 +65,7 @@ export function WeddingCateringBanner({
                 href={cateringWhatsAppHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[46px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-sm sm:text-base font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D06B]"
+                className="btn-shine inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[46px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-sm sm:text-base font-semibold whitespace-nowrap shrink-0 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D06B]"
               >
                 <MessageCircle className="w-5 h-5 shrink-0" strokeWidth={2} />
                 <span>Inquire for Catering on WhatsApp</span>
@@ -73,22 +74,22 @@ export function WeddingCateringBanner({
               <button
                 type="button"
                 onClick={onRequestCateringQuote}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] rounded-lg border border-[#E5B94E] text-[#F3D06B] hover:bg-[#E5B94E] hover:text-[#2A0A10] text-sm sm:text-base font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF5EB]"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] rounded-lg border border-[#E5B94E] text-[#F3D06B] hover:bg-[#E5B94E] hover:text-[#2A0A10] text-sm sm:text-base font-semibold whitespace-nowrap shrink-0 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF5EB]"
               >
                 <span>Customize Event Form</span>
                 <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={2} />
               </button>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Grand Catering Banquet Photography */}
-          <div className="lg:col-span-6 flex flex-col">
-            <div className="relative flex-1 min-h-[280px] sm:min-h-[380px] rounded-xl overflow-hidden border border-[#C9932B]/45 bg-[#240409] shadow-lg">
+          <Reveal delay={140} className="lg:col-span-6 flex flex-col">
+            <div className="card-hover-lift-dark relative flex-1 min-h-[280px] sm:min-h-[380px] rounded-xl overflow-hidden border border-[#C9932B]/45 bg-[#240409] shadow-lg">
               <SafeImage
                 src="/src/assets/images/banner_wedding_catering_1797582866949.jpg"
                 alt="Grand Indian wedding catering reception with live jalebi station, chaat counter, and brass chafing vessels"
                 fallbackTitle="Complete Wedding & Event Catering"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.03]"
               />
               <div
                 aria-hidden="true"
@@ -105,7 +106,7 @@ export function WeddingCateringBanner({
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -1,6 +1,7 @@
 import { Clock, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { BRAND, buildWhatsAppUrl } from '../data/brandData';
 import { HeritageEmblem } from './Navbar';
+import { Reveal } from './Motion';
 
 export function Footer() {
   const whatsappHref = buildWhatsAppUrl(
@@ -13,7 +14,8 @@ export function Footer() {
       className="bg-[#32070E] text-[#FAF5EB] border-t border-[#C9932B]/40"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-[#C9932B]/25">
+        <Reveal>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-[#C9932B]/25">
           {/* Brand Heritage Column */}
           <div className="md:col-span-2 lg:col-span-4 space-y-4 min-w-0">
             <div className="flex items-center gap-3">
@@ -81,14 +83,15 @@ export function Footer() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2.5 px-4 py-2.5 min-h-[44px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-sm font-semibold tabular-nums whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D06B]"
+                className="btn-shine w-full inline-flex items-center justify-center gap-2.5 px-4 py-2.5 min-h-[44px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-sm font-semibold tabular-nums whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D06B]"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" />
                 <span className="truncate">WhatsApp {BRAND.whatsappDisplay}</span>
               </a>
             </div>
           </div>
-        </div>
+          </div>
+        </Reveal>
 
         {/* Quiet Footer Bottom Bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FAF5EB]/70">

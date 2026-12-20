@@ -8,6 +8,7 @@ import {
 } from './components/ReviewsAndInquirySection';
 import { SpecialtiesSection } from './components/SpecialtiesSection';
 import { WeddingCateringBanner } from './components/WeddingCateringBanner';
+import { FloatingWhatsAppButton } from './components/Motion';
 
 function mapSpecialtyTitleToInquiryType(title: string): InquiryType {
   if (title.includes('Mithai')) return 'Pure Desi Ghee Mithai Order';
@@ -65,6 +66,7 @@ export default function App() {
         />
       </main>
       <Footer />
+      <FloatingWhatsAppButton />
     </div>
   );
 }
