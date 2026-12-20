@@ -110,7 +110,7 @@ export function ReviewsAndInquirySection({
 
             {/* 4.4 Google Rating Summary Box */}
             <Reveal delay={80}>
-              <div className="card-hover-lift-dark bg-[#4A0E17] text-[#FAF5EB] rounded-xl p-6 border border-[#C9932B]/40 flex items-center justify-between gap-4">
+              <div className="card-hover-lift-dark beam-border-dark bg-[#4A0E17] text-[#FAF5EB] rounded-xl p-6 border border-[#C9932B]/40 flex items-center justify-between gap-4">
                 <div>
                   <div className="flex items-baseline gap-2">
                     <AnimatedCounter
@@ -179,7 +179,7 @@ export function ReviewsAndInquirySection({
 
           {/* Right Column (7 cols): Quick Order / Catering Inquiry Form */}
           <Reveal delay={100} className="lg:col-span-7 scroll-mt-24">
-            <div id="inquiry-form" className="scroll-mt-24 bg-[#FFFDF8] border border-[#C9932B]/45 rounded-xl p-6 sm:p-8 shadow-sm">
+            <div id="inquiry-form" className="beam-border-light scroll-mt-24 bg-[#FFFDF8] border border-[#C9932B]/45 rounded-xl p-6 sm:p-8 shadow-sm">
               <div className="mb-6 pb-5 border-b border-[#E5D9C3]">
                 <p className="text-xs font-semibold tracking-wider text-[#C9932B] uppercase mb-1.5">
                   Direct Shop Desk · {BRAND.phoneDisplay}
@@ -220,7 +220,7 @@ export function ReviewsAndInquirySection({
                       href={submittedUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-shine inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A0E17]"
+                      className="btn-shine btn-beam inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A0E17]"
                     >
                       <MessageCircle className="w-4 h-4 shrink-0" />
                       <span>Open WhatsApp Chat</span>
@@ -349,7 +349,7 @@ export function ReviewsAndInquirySection({
                   <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <button
                       type="submit"
-                      className="btn-shine inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[46px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-sm sm:text-base font-semibold whitespace-nowrap shrink-0 shadow-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A0E17]"
+                      className="btn-shine btn-beam inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[46px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-sm sm:text-base font-semibold whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A0E17]"
                     >
                       <MessageCircle className="w-5 h-5 shrink-0" strokeWidth={2} />
                       <span>Send Inquiry on WhatsApp</span>

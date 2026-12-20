@@ -72,7 +72,7 @@ export function Navbar() {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-shine inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 min-h-[40px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D06B]"
+            className="btn-shine btn-beam inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 min-h-[40px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D06B]"
           >
             <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={2} />
             <span className="sm:hidden">WhatsApp</span>

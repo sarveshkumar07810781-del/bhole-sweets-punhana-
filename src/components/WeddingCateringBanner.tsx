@@ -65,7 +65,7 @@ export function WeddingCateringBanner({
                 href={cateringWhatsAppHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-shine inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[46px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-sm sm:text-base font-semibold whitespace-nowrap shrink-0 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D06B]"
+                className="btn-shine btn-beam inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[46px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-sm sm:text-base font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D06B]"
               >
                 <MessageCircle className="w-5 h-5 shrink-0" strokeWidth={2} />
                 <span>Inquire for Catering on WhatsApp</span>
@@ -84,7 +84,7 @@ export function WeddingCateringBanner({
 
           {/* Right Column: Grand Catering Banquet Photography */}
           <Reveal delay={140} className="lg:col-span-6 flex flex-col">
-            <div className="card-hover-lift-dark relative flex-1 min-h-[280px] sm:min-h-[380px] rounded-xl overflow-hidden border border-[#C9932B]/45 bg-[#240409] shadow-lg">
+            <div className="card-hover-lift-dark beam-border-dark relative flex-1 min-h-[280px] sm:min-h-[380px] rounded-xl overflow-hidden border border-[#C9932B]/45 bg-[#240409]">
               <SafeImage
                 src="/src/assets/images/banner_wedding_catering_1797582866949.jpg"
                 alt="Grand Indian wedding catering reception with live jalebi station, chaat counter, and brass chafing vessels"

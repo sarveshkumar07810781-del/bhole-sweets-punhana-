@@ -100,7 +100,7 @@ export function Hero() {
               </div>
 
               <h1
-                className="hero-enter font-display font-semibold text-[#2A0A10] leading-[1.12] tracking-tight"
+                className="hero-enter hero-text-shimmer font-display font-semibold leading-[1.12] tracking-tight"
                 style={{
                   fontSize: 'clamp(2.1rem, 3.8vw, 3.45rem)',
                   textWrap: 'balance',
@@ -127,7 +127,7 @@ export function Hero() {
                   href={heroWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-shine inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[46px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-sm sm:text-base font-semibold whitespace-nowrap shrink-0 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A0E17]"
+                  className="btn-shine btn-beam inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[46px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-sm sm:text-base font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A0E17]"
                 >
                   <MessageCircle className="w-5 h-5 shrink-0" strokeWidth={2} />
                   <span>Order on WhatsApp</span>
@@ -188,7 +188,7 @@ export function Hero() {
               onMouseLeave={() => setIsPaused(false)}
               onFocusCapture={() => setIsPaused(true)}
               onBlurCapture={() => setIsPaused(false)}
-              className="card-hover-lift-dark relative flex-1 min-h-[280px] sm:min-h-[360px] rounded-xl overflow-hidden border border-[#C9932B]/45 bg-[#32070E] shadow-md"
+              className="card-hover-lift-dark beam-border-dark relative flex-1 min-h-[280px] sm:min-h-[360px] rounded-xl overflow-hidden border border-[#C9932B]/45 bg-[#32070E]"
             >
               {/* Crossfading Slides */}
               {HERO_SLIDES.map((slide, index) => {

@@ -109,7 +109,7 @@ export function SpecialtiesSection({
 
             return (
               <Reveal key={card.id} delay={(index % 2) * 100} className="flex">
-                <article className="card-hover-lift group w-full bg-[#FFFDF8] border border-[#E5D9C3] rounded-xl overflow-hidden flex flex-col justify-between shadow-sm">
+                <article className="card-hover-lift beam-border-light group w-full bg-[#FFFDF8] border border-[#E5D9C3] rounded-xl overflow-hidden flex flex-col justify-between shadow-sm">
                 <div>
                   {/* 4:3 Culinary Photography */}
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#32070E]">
@@ -190,7 +190,7 @@ export function SpecialtiesSection({
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-shine inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A0E17]"
+                    className="btn-shine btn-beam inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#1F8A4C] hover:bg-[#176E3B] text-white text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A0E17]"
                   >
                     <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={2} />
                     <span>

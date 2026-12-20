@@ -137,6 +137,169 @@
     animation-play-state: paused;
     transform: translateY(-3px) scale(1.05);
   }
+
+  /* Animated rotating golden-amber conic-gradient light beam borders */
+  .beam-border-dark {
+    position: relative;
+    isolation: isolate;
+    box-shadow:
+      0 14px 36px -14px rgba(36, 4, 9, 0.55),
+      0 0 24px -8px rgba(229, 185, 78, 0.28);
+  }
+
+  .beam-border-dark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    border-radius: inherit;
+    padding: 2px;
+    background: conic-gradient(
+      from var(--beam-angle),
+      rgba(229, 185, 78, 0.14) 0deg,
+      rgba(201, 147, 43, 0.18) 185deg,
+      rgba(201, 147, 43, 0.55) 245deg,
+      #c9932b 278deg,
+      #f5d77f 306deg,
+      #fff4cf 322deg,
+      #e5b94e 338deg,
+      rgba(201, 147, 43, 0.45) 350deg,
+      rgba(229, 185, 78, 0.14) 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: beamRotate 12s linear infinite;
+  }
+
+  .beam-border-light {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .beam-border-light::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    border-radius: inherit;
+    padding: 1.75px;
+    background: conic-gradient(
+      from var(--beam-angle),
+      rgba(201, 147, 43, 0.08) 0deg,
+      rgba(201, 147, 43, 0.14) 195deg,
+      rgba(201, 147, 43, 0.48) 252deg,
+      #c9932b 286deg,
+      #e5b94e 314deg,
+      #f9e39a 328deg,
+      #d8a53d 344deg,
+      rgba(201, 147, 43, 0.35) 352deg,
+      rgba(201, 147, 43, 0.08) 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: beamRotate 15s linear infinite;
+  }
+
+  /* Moving golden-amber light beam around primary WhatsApp CTA buttons */
+  .btn-beam {
+    position: relative;
+    isolation: isolate;
+    box-shadow:
+      0 6px 18px -6px rgba(31, 138, 76, 0.35),
+      0 0 14px -4px rgba(229, 185, 78, 0.28);
+  }
+
+  .btn-beam::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 1.75px;
+    background: conic-gradient(
+      from var(--beam-angle),
+      rgba(243, 208, 107, 0.16) 0deg,
+      rgba(243, 208, 107, 0.22) 190deg,
+      rgba(201, 147, 43, 0.58) 248deg,
+      #c9932b 278deg,
+      #f7dc88 308deg,
+      #fff7db 324deg,
+      #e5b94e 340deg,
+      rgba(243, 208, 107, 0.42) 351deg,
+      rgba(243, 208, 107, 0.16) 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: beamRotate 9s linear infinite;
+  }
+
+  /* Subtle luxury golden shimmer sweep across the Hero headline */
+  .hero-text-shimmer {
+    background-image: linear-gradient(
+      110deg,
+      #2a0a10 0%,
+      #2a0a10 34%,
+      #7c5111 43%,
+      #c9932b 48%,
+      #e5b94e 50%,
+      #c9932b 52%,
+      #7c5111 57%,
+      #2a0a10 66%,
+      #2a0a10 100%
+    );
+    background-size: 280% 100%;
+    background-position: 120% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: heroTextShimmer 11s ease-in-out infinite;
+  }
+}
+
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes beamRotate {
+  from {
+    --beam-angle: 0deg;
+  }
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+@keyframes heroTextShimmer {
+  0%, 18% {
+    background-position: 125% 50%;
+  }
+  65%, 100% {
+    background-position: -35% 50%;
+  }
 }
 
 @keyframes heroFadeUp {
@@ -190,6 +353,11 @@
   .reveal {
     opacity: 1 !important;
     transform: none !important;
+  }
+  .hero-text-shimmer {
+    background-image: none !important;
+    -webkit-text-fill-color: #2a0a10 !important;
+    color: #2a0a10 !important;
   }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
